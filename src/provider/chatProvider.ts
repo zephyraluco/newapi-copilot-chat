@@ -96,6 +96,7 @@ const MAX_CALIBRATED_MODELS = 32;
 export class NewApiChatProvider implements vscode.LanguageModelChatProvider<NewApiModelInformation>, vscode.Disposable {
 	private readonly infoChanged = new vscode.EventEmitter<void>();
 	private readonly disposables: vscode.Disposable[] = [];
+	private sweepTimer: ReturnType<typeof setTimeout> | undefined;
 	/**
 	 * 按模型维护「非 CJK 文本多少字符约等于一个 token」，随上游返回的真实用量缓慢校准
 	 * （见 `tokenizer.calibrateCharsPerToken`）；不同模型的分词器差别大，不能共用一个比例。
@@ -110,9 +111,18 @@ export class NewApiChatProvider implements vscode.LanguageModelChatProvider<NewA
 		this.disposables.push(this.deps.sessions.onDidChange(() => this.infoChanged.fire()));
 	}
 
-	/** 供外部（命令、配置变更、密钥变更）手动触发模型列表刷新。 */
+	/** 供外部（命令、配置变更、密钥变更）手动触发模型列表刷新，并回收未再出现的过期会话。 */
 	notifyModelsChanged(): void {
+		if (this.sweepTimer !== undefined) {
+			clearTimeout(this.sweepTimer);
+		}
+		const cutoff = Date.now();
 		this.infoChanged.fire();
+		this.sweepTimer = setTimeout(() => {
+			this.sweepTimer = undefined;
+			this.deps.sessions.retireUnseenSince?.(cutoff);
+		}, 5_000);
+		this.sweepTimer.unref?.();
 	}
 
 	/* ---------------------------------------------------------------------- */
@@ -131,7 +141,8 @@ export class NewApiChatProvider implements vscode.LanguageModelChatProvider<NewA
 		const logger = this.deps.logger;
 		const target = this.resolveTarget(options);
 		if (target === undefined) {
-			// 尚未配置站点：不算错误，只是暂无可用模型；仅非静默场景提示去哪里配置。
+			// 尚未配置站点或所有配置组已被移除：回收旧会话，仅非静默场景提示去哪里配置。
+			this.deps.sessions.retireAll?.();
 			logger.debug('本次调用未携带配置组，暂不提供模型');
 			if (!options.silent) {
 				await this.promptForConfiguration();
@@ -293,6 +304,10 @@ export class NewApiChatProvider implements vscode.LanguageModelChatProvider<NewA
 	}
 
 	dispose(): void {
+		if (this.sweepTimer !== undefined) {
+			clearTimeout(this.sweepTimer);
+			this.sweepTimer = undefined;
+		}
 		for (const disposable of this.disposables) {
 			disposable.dispose();
 		}

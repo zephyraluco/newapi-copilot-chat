@@ -101,3 +101,51 @@ test('会话生命周期：配置变更立即替换客户端，停用也能中�
 		await old.client.whenIdle();
 	} finally { registry.dispose(); globalThis.fetch = originalFetch; }
 });
+
+test('会话回收：retireUnseenSince 仅回收未再出现或未使用的会话，且不中断在途流', async () => {
+	const originalFetch = globalThis.fetch;
+	let releaseStream;
+	globalThis.fetch = async () => new Response(new ReadableStream({ start(controller) {
+		controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"part"}}]}\n\n'));
+		releaseStream = () => {
+			controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'));
+			controller.close();
+		};
+	} }), { headers: { 'content-type': 'text/event-stream' } });
+	const registry = new modules.session.SessionRegistry({ logger, getModelSettings: () => models, getRequestSettings: () => request });
+	try {
+		const targetA = { key: 'k-a', group: 'a', label: 'A', baseUrl: 'https://a.example', apiKey: 'key-a', issues: [] };
+		const targetB = { key: 'k-b', group: 'b', label: 'B', baseUrl: 'https://b.example', apiKey: 'key-b', issues: [] };
+		const sessionA = registry.resolve(targetA);
+		registry.resolve(targetB);
+		const stream = sessionA.client.streamChatCompletion({ model: 'test', messages: [] });
+		await stream.next();
+
+		const cutoff = Date.now() + 10;
+		const origNow = Date.now;
+		Date.now = () => cutoff;
+		try {
+			registry.resolve(targetB);
+		} finally {
+			Date.now = origNow;
+		}
+
+		let changes = 0;
+		registry.onDidChange(() => changes++);
+		const reclaimed = registry.retireUnseenSince(cutoff);
+		assert.equal(reclaimed, 1);
+		assert.equal(changes, 1);
+		assert.equal(registry.find('k-a'), undefined);
+		assert.ok(registry.find('k-b'));
+
+		releaseStream();
+		const rest = [];
+		for await (const chunk of stream) { rest.push(chunk); }
+		assert.equal(rest.length, 1);
+		await sessionA.client.whenIdle();
+
+		assert.equal(registry.retireAll(), 1);
+		assert.equal(registry.list().length, 0);
+		assert.equal(registry.retireAll(), 0);
+	} finally { registry.dispose(); globalThis.fetch = originalFetch; }
+});

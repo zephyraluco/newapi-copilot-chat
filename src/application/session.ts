@@ -51,6 +51,7 @@ export interface SessionRegistryDeps {
 /** 按目标缓存会话；槽位即组名，同一槽位只保留一个会话。 */
 export class SessionRegistry {
 	private readonly sessions = new Map<string, ProviderSession>();
+	private readonly lastSeenAt = new Map<string, number>();
 	private readonly retired = new Set<ProviderSession>();
 	private readonly emitter = new EventEmitter<void>();
 	private disposed = false;
@@ -70,10 +71,12 @@ export class SessionRegistry {
 			throw new Error('SessionRegistry 已释放');
 		}
 		const slot = target.group ?? '';
+		const now = Date.now();
 		const signature = sessionSignature(target, this.deps.getRequestSettings());
 		const existing = this.sessions.get(slot);
 		if (existing !== undefined) {
 			if (existing.signature === signature) {
+				this.lastSeenAt.set(slot, now);
 				return existing;
 			}
 			this.deps.logger.info(`连接设置已变化，重建会话：${target.label}`);
@@ -82,6 +85,7 @@ export class SessionRegistry {
 
 		const session = this.create(target, signature);
 		this.sessions.set(slot, session);
+		this.lastSeenAt.set(slot, now);
 		this.deps.logger.debug(`创建会话：${target.label}（${target.baseUrl || '地址未配置'}）`);
 		// 新增会话意味着可用模型集合可能变化
 		this.emitter.fire();
@@ -93,12 +97,50 @@ export class SessionRegistry {
 	 * 找不到说明配置在对话期间被改过（旧会话已被重建）。
 	 */
 	find(key: string): ProviderSession | undefined {
-		for (const session of this.sessions.values()) {
+		for (const [slot, session] of this.sessions.entries()) {
 			if (session.target.key === key) {
+				this.lastSeenAt.set(slot, Date.now());
 				return session;
 			}
 		}
 		return undefined;
+	}
+
+	/** 优雅退役所有会话（例如所有配置组均被移除时）。 */
+	retireAll(): number {
+		if (this.disposed || this.sessions.size === 0) {
+			return 0;
+		}
+		const count = this.sessions.size;
+		for (const session of this.sessions.values()) {
+			this.retire(session);
+		}
+		this.sessions.clear();
+		this.lastSeenAt.clear();
+		this.deps.logger.debug(`已回收全部 ${count} 个会话`);
+		this.emitter.fire();
+		return count;
+	}
+
+	/** 优雅退役在指定时间戳之后未被发现或使用的过期会话。 */
+	retireUnseenSince(cutoffMs: number): number {
+		if (this.disposed || this.sessions.size === 0) {
+			return 0;
+		}
+		let count = 0;
+		for (const [slot, session] of [...this.sessions.entries()]) {
+			if ((this.lastSeenAt.get(slot) ?? 0) < cutoffMs) {
+				this.sessions.delete(slot);
+				this.lastSeenAt.delete(slot);
+				this.retire(session);
+				count++;
+			}
+		}
+		if (count > 0) {
+			this.deps.logger.debug(`已回收 ${count} 个已移除或过期的会话`);
+			this.emitter.fire();
+		}
+		return count;
 	}
 
 	/** 当前所有会话，按组名排序。 */
@@ -142,6 +184,7 @@ export class SessionRegistry {
 			this.release(session);
 		}
 		this.sessions.clear();
+		this.lastSeenAt.clear();
 		for (const session of this.retired) { this.release(session); }
 		this.retired.clear();
 		this.emitter.dispose();
