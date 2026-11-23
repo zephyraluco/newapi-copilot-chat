@@ -14,7 +14,7 @@ interface ThinkingPartConstructor {
 }
 
 /** 思考部件的附加元数据。 */
-export type ThinkingMetadata = Readonly<Record<string, unknown>>;
+type ThinkingMetadata = Readonly<Record<string, unknown>>;
 
 /**
  * 「这段思考到此为止」的元数据键（宿主内部约定，见 Copilot 扩展的实现）。
@@ -73,7 +73,7 @@ export function readThinkingText(part: unknown): string | undefined {
  *
  * 先试 `instanceof`（宿主提供了类时最可靠），再按构造函数名兜底。
  */
-export function isThinkingPart(part: unknown): boolean {
+function isThinkingPart(part: unknown): boolean {
 	if (part === null || part === undefined || typeof part !== 'object') {
 		return false;
 	}

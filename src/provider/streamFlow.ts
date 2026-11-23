@@ -8,11 +8,11 @@ import { StreamTranslator, extractStreamError } from '../protocol/stream';
 import type { ResponsePart, StreamSummary } from '../protocol/stream';
 import { createReasoningDonePart, createThinkingPart, supportsThinkingPart } from './thinking';
 
-export interface StreamRequestOptions {
+interface StreamRequestOptions {
 	readonly headers?: Readonly<Record<string, string>>;
 }
 
-export interface ChatStreamSource {
+interface ChatStreamSource {
 	streamChatCompletion(
 		request: ChatCompletionRequest,
 		signal: AbortSignal,
@@ -20,7 +20,7 @@ export interface ChatStreamSource {
 	): AsyncGenerator<ChatCompletionChunk, void, unknown>;
 }
 
-export interface StreamResponseInput {
+interface StreamResponseInput {
 	readonly source: ChatStreamSource;
 	readonly request: ChatCompletionRequest;
 	readonly modelId: string;
@@ -39,7 +39,7 @@ export interface StreamResponseInput {
  * 界面上就会碎成一串「Thought for Ns」。所以同一段思考共用一个 `id`；思考结束（转正文、
  * 发工具调用、流结束）时再补一个 `vscode_reasoning_done` 标记让宿主收口。
  */
-export class ResponsePartReporter {
+class ResponsePartReporter {
 	private reasoningSegment = 0;
 	private reasoningId: string | undefined;
 	private reasoningOpen = false;
@@ -132,7 +132,7 @@ export async function streamResponse(input: StreamResponseInput): Promise<Stream
 	return summary;
 }
 
-export function reportUsagePart(
+function reportUsagePart(
 	progress: vscode.Progress<vscode.LanguageModelResponsePart>,
 	summary: StreamSummary,
 	logger: Logger,

@@ -15,7 +15,7 @@ import type { ModelConfig } from '../../models/modelConfig';
 import type { ChatCompletionRequest } from '../../utils/types';
 import type { AdapterContext, ModelAdapter } from '../adapter';
 import { classifyRequest, shouldDisableThinking } from '../requestKind';
-import { isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
+import { dropReasoningEffort, isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
 
 /** Kimi 适配器。 */
 export class KimiAdapter implements ModelAdapter {
@@ -69,18 +69,4 @@ function usesTopLevelEffort(model: ModelConfig): boolean {
 	return model.reasoningEfforts.length > 0
 		|| /(?:^|[/-])k3(?:$|[@:./-])/i.test(model.id)
 		|| /(?:^|[/-])k2[.-]7/i.test(model.id);
-}
-
-/** 去掉请求体里的思考强度；字段本来不在时原样返回，不留下没有信息量的日志。 */
-function dropReasoningEffort(
-	request: ChatCompletionRequest,
-	context: AdapterContext,
-	reason: string,
-): ChatCompletionRequest {
-	if (!(DEFAULT_REASONING_EFFORT_FIELD in request)) {
-		return request;
-	}
-	const { [DEFAULT_REASONING_EFFORT_FIELD]: _dropped, ...body } = request;
-	context.logger.debug(`${context.model.id}：已去掉 ${DEFAULT_REASONING_EFFORT_FIELD}（${reason}）`);
-	return body;
 }

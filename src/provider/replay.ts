@@ -25,7 +25,7 @@ import * as vscode from 'vscode';
 export const REPLAY_MARKER_MIME = 'stateful_marker';
 
 /** 写入者标识，同时是标记的文本前缀。 */
-export const REPLAY_MARKER_WRITER_ID = 'newapi-copilot';
+const REPLAY_MARKER_WRITER_ID = 'newapi-copilot';
 
 /** 前缀与载荷之间的分隔符。 */
 const MARKER_SEPARATOR = '\\';

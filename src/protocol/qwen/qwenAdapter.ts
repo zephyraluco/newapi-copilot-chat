@@ -11,11 +11,10 @@
  * 5. **思考原文要回填**：与 DeepSeek 同形的回放契约，由通用回放机制完成。
  */
 
-import { DEFAULT_REASONING_EFFORT_FIELD } from '../../utils/consts';
 import type { ModelConfig } from '../../models/modelConfig';
 import type { ChatCompletionRequest } from '../../utils/types';
 import type { AdapterContext, ModelAdapter } from '../adapter';
-import { isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
+import { dropReasoningEffort, isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
 
 /** Qwen 适配器。 */
 export class QwenAdapter implements ModelAdapter {
@@ -52,18 +51,4 @@ export class QwenAdapter implements ModelAdapter {
 		}
 		return { ...body, enable_thinking: !isThinkingDisabled(effort) };
 	}
-}
-
-/** 去掉请求体里的思考强度；字段本来不在时原样返回，不留下没有信息量的日志。 */
-function dropReasoningEffort(
-	request: ChatCompletionRequest,
-	context: AdapterContext,
-	reason: string,
-): ChatCompletionRequest {
-	if (!(DEFAULT_REASONING_EFFORT_FIELD in request)) {
-		return request;
-	}
-	const { [DEFAULT_REASONING_EFFORT_FIELD]: _dropped, ...body } = request;
-	context.logger.debug(`${context.model.id}：已去掉 ${DEFAULT_REASONING_EFFORT_FIELD}（${reason}）`);
-	return body;
 }

@@ -9,7 +9,7 @@
  */
 
 /** 扩展标识，与 package.json 的 `name` 保持一致。 */
-export const EXTENSION_ID = 'newapi-copilot-chat';
+const EXTENSION_ID = 'newapi-copilot-chat';
 
 /**
  * 注册到 VS Code 的聊天模型供应商 ID（vendor）。

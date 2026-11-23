@@ -13,12 +13,11 @@
  * 行为不随站点变化：New API 是网关，模型后面接的是哪个上游无法从地址判断。
  */
 
-import { DEFAULT_REASONING_EFFORT_FIELD } from '../../utils/consts';
 import type { ModelConfig } from '../../models/modelConfig';
 import type { ChatCompletionRequest } from '../../utils/types';
 import type { AdapterContext, ModelAdapter } from '../adapter';
 import { classifyRequest, shouldDisableThinking } from '../requestKind';
-import { isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
+import { dropReasoningEffort, isThinkingDisabled, readThinkingEffort } from '../thinkingMode';
 
 /** GLM 适配器。 */
 export class GlmAdapter implements ModelAdapter {
@@ -63,18 +62,4 @@ export class GlmAdapter implements ModelAdapter {
  */
 function forcedThinking(id: string): boolean {
 	return /(?:^|[/-])glm-(?:5\.3|4\.7)/i.test(id);
-}
-
-/** 去掉请求体里的思考强度；字段本来不在时原样返回，不留下没有信息量的日志。 */
-function dropReasoningEffort(
-	request: ChatCompletionRequest,
-	context: AdapterContext,
-	reason: string,
-): ChatCompletionRequest {
-	if (!(DEFAULT_REASONING_EFFORT_FIELD in request)) {
-		return request;
-	}
-	const { [DEFAULT_REASONING_EFFORT_FIELD]: _dropped, ...body } = request;
-	context.logger.debug(`${context.model.id}：已去掉 ${DEFAULT_REASONING_EFFORT_FIELD}（${reason}）`);
-	return body;
 }
