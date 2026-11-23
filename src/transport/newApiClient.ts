@@ -164,10 +164,13 @@ export class NewApiClient {
 	): AsyncGenerator<ChatCompletionChunk> {
 		const url = joinUrl(this.options.baseUrl, ENDPOINTS.chatCompletions);
 		const includeUsage = this.options.includeUsage;
+		const streamOptions = includeUsage === false
+			? undefined
+			: { ...(isRecord(request.stream_options) ? request.stream_options : {}), include_usage: true };
 		const body = safeJsonStringify({
 			...request,
 			stream: true,
-			...(includeUsage === false ? {} : { stream_options: { include_usage: true } }),
+			...(streamOptions ? { stream_options: streamOptions } : {}),
 		});
 		if (body === undefined) {
 			throw new TransportError('network', '请求体无法序列化为 JSON');

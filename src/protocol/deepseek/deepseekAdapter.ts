@@ -43,7 +43,7 @@ export class DeepSeekAdapter implements ModelAdapter {
 			return request;
 		}
 
-		const disable = isThinkingDisabled(readThinkingEffort(request, context));
+		const disable = context.disableThinking === true || isThinkingDisabled(readThinkingEffort(request, context));
 		request[DEFAULT_THINKING_FIELD] = { type: disable ? 'disabled' : 'enabled' };
 		if (disable) {
 			// 关闭思考时强度没有意义：它只与「开启思考」同时成立

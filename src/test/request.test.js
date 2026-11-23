@@ -296,3 +296,33 @@ test('聊天取消：响应头到达后取消仍能中断正在等待的数据�
 		globalThis.fetch = originalFetch;
 	}
 });
+
+test('请求准备：带 _requestPurpose 的内部辅助请求自动关闭思考', async () => {
+	const { request } = await prepare([user([text('Summarize thinking')])], {
+		options: { modelOptions: { _requestPurpose: 'thinkingTitle', reasoningEffort: 'high' } },
+	});
+	assert.deepEqual(request.thinking, { type: 'disabled' });
+	assert.equal('reasoning_effort' in request, false);
+});
+
+test('流式发送：includeUsage 开启时保留 extraBody.stream_options 的其他字段', async () => {
+	const originalFetch = globalThis.fetch;
+	let sentBody;
+	globalThis.fetch = async (_url, init) => {
+		sentBody = JSON.parse(init.body);
+		return new Response('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n',
+			{ headers: { 'content-type': 'text/event-stream' } });
+	};
+	const client = new modules.client.NewApiClient({
+		baseUrl: 'https://gateway.example', apiKey: 'key', timeoutMs: 5000, maxRetries: 0, logger, includeUsage: true,
+	});
+	try {
+		await collect(client.streamChatCompletion({
+			model: 'test', messages: [], stream_options: { continuous_usage_stats: true },
+		}));
+		assert.deepEqual(sentBody.stream_options, { continuous_usage_stats: true, include_usage: true });
+	} finally {
+		client.dispose();
+		globalThis.fetch = originalFetch;
+	}
+});

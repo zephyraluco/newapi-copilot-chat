@@ -14,6 +14,7 @@ export function prepareChatRequest(input: {
 	messages: readonly Message[];
 	tools?: ChatToolDefinition[];
 	reasoningEffort?: string;
+	disableThinking?: boolean;
 	adapters: AdapterRegistry;
 	logger: Logger;
 }): { request: ChatCompletionRequest; echoReasoningContent: boolean; hasImages: boolean } {
@@ -41,14 +42,15 @@ export function prepareChatRequest(input: {
 			request[key] = value;
 		}
 	}
-	const reasoningEffort = input.reasoningEffort ?? config.defaultReasoningEffort;
-	if (config.reasoning && reasoningEffort !== undefined) {
+	const reasoningEffort = input.disableThinking ? undefined : (input.reasoningEffort ?? config.defaultReasoningEffort);
+	if (!input.disableThinking && config.reasoning && reasoningEffort !== undefined) {
 		request[DEFAULT_REASONING_EFFORT_FIELD] = reasoningEffort;
 	}
 	const transformed = adapters.transformRequest(request, {
 		model: config,
 		logger,
 		reasoningEffort,
+		disableThinking: input.disableThinking,
 	}, resolvedAdapters);
 	const hasImages = transformed.messages.some(message => Array.isArray(message.content)
 		&& message.content.some(part => part.type === 'image_url'));

@@ -37,6 +37,11 @@ export class QwenAdapter implements ModelAdapter {
 			return request;
 		}
 
+		if (context.disableThinking === true) {
+			const body = dropReasoningEffort(request, context, '辅助请求不需要思考');
+			return { ...body, enable_thinking: false };
+		}
+
 		const effort = readThinkingEffort(request, context);
 		if (effort === undefined) {
 			return request;

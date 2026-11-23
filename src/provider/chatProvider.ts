@@ -67,6 +67,8 @@ export interface NewApiModelInformation extends vscode.LanguageModelChatInformat
 	 * 「最大上下文」会偏小。
 	 */
 	readonly maxContextWindowTokens?: number;
+	/** 标记为 BYOK（自带密钥）模型，便于宿主正确分组与路由。 */
+	readonly isBYOK?: boolean;
 	/** 该模型所属连接目标的指纹，用于在响应阶段找回同一个会话 */
 	readonly targetKey: string;
 	/** 目标标签，仅用于错误提示 */
@@ -328,6 +330,7 @@ function toModelInformation(config: ModelConfig, target: ProviderTarget): NewApi
 		maxOutputTokens: config.maxOutputTokens,
 		// 真实窗口单独声明，否则宿主只能按「输入上限 + 输出上限」兜底
 		maxContextWindowTokens: config.contextWindow,
+		isBYOK: true,
 		capabilities: {
 			imageInput: config.imageInput,
 			// 上游对单次请求的工具数量通常没有硬上限，用布尔值表达「支持」

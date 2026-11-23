@@ -68,9 +68,10 @@ test('模型信息：网关给出更小的输入上限时窗口不被那个和�
 	assert.ok(info.maxInputTokens + info.maxOutputTokens < info.maxContextWindowTokens);
 });
 
-test('模型能力：不下发 apiType / adaptiveThinking', async () => {
+test('模型能力：不下发 apiType / adaptiveThinking，且标记 isBYOK', async () => {
 	const [info] = await discover([resolveModelConfig({ id: 'plain-model' }, { settings, logger })]);
 
+	assert.equal(info.isBYOK, true);
 	assert.equal(info.capabilities.apiType, undefined);
 	assert.equal(info.capabilities.adaptiveThinking, undefined);
 });

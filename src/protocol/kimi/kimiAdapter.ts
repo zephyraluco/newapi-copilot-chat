@@ -33,14 +33,14 @@ export class KimiAdapter implements ModelAdapter {
 		}
 		// K3 / K2.7-code：思考常开，开关字段不是 `thinking`，强度原样留给上游
 		if (usesTopLevelEffort(model)) {
-			if (shouldDisableThinking(classifyRequest(request))) {
+			if (context.disableThinking === true || shouldDisableThinking(classifyRequest(request))) {
 				// 关不掉：删掉强度只会回落到默认 `max`，比用户选的更慢
 				context.logger.debug(`${model.id}：该型号思考始终开启，辅助请求也保留 ${DEFAULT_REASONING_EFFORT_FIELD}`);
 			}
 			return request;
 		}
 
-		const helperRequest = shouldDisableThinking(classifyRequest(request));
+		const helperRequest = context.disableThinking === true || shouldDisableThinking(classifyRequest(request));
 		const disable = helperRequest || isThinkingDisabled(readThinkingEffort(request, context));
 		const body = disable
 			? dropReasoningEffort(request, context, helperRequest ? '辅助请求不需要思考' : '本次不开启思考')

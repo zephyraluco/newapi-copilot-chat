@@ -14,10 +14,21 @@ export function prepareChatRequest(input: {
 	messages: readonly vscode.LanguageModelChatRequestMessage[];
 	options: vscode.ProvideLanguageModelChatResponseOptions;
 }) {
-	const effort = selectReasoningEffort(input.options, input.config);
+	const purpose = readRequestPurpose(input.options);
+	const disableThinking = purpose !== undefined;
+	if (disableThinking) {
+		input.logger.debug(`${input.config.id}：检测到内部辅助请求（${purpose}），已关闭思考`);
+	}
+	const effort = disableThinking ? {} : selectReasoningEffort(input.options, input.config);
 	if (effort.ignored) { input.logger.warn(`${input.config.id}：${effort.ignored}`); }
 	return prepareNormalizedRequest({ ...input, settings: input.settings.request,
 		messages: input.messages.map(normalizeMessage),
 		tools: input.config.toolCalling ? convertTools(input.options.tools, input.logger) : undefined,
-		reasoningEffort: effort.effort });
+		reasoningEffort: effort.effort,
+		disableThinking });
+}
+
+function readRequestPurpose(options: vscode.ProvideLanguageModelChatResponseOptions): string | undefined {
+	const raw = options.modelOptions?._requestPurpose;
+	return typeof raw === 'string' && raw.trim().length > 0 ? raw.trim() : undefined;
 }

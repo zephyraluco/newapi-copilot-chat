@@ -33,6 +33,11 @@
     "onLanguageModelChatProvider:newapi",
     "onStartupFinished"
   ],
+  "capabilities": {
+    "agentsWindow": {
+      "supported": true
+    }
+  },
   "main": "./dist/extension.js",
   "contributes": {
     "languageModelChatProviders": [

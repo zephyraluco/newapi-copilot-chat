@@ -20,6 +20,8 @@ export interface AdapterContext {
 	readonly logger: Logger;
 	/** 已校验的模型选择（含 schema 默认值），用于原生思考开关；不强制发送强度字段。 */
 	readonly reasoningEffort?: string;
+	/** 宿主内部辅助请求（如标题生成），应尽可能关闭思考以降低延迟与开销。 */
+	readonly disableThinking?: boolean;
 }
 
 /** 模型适配器。全部钩子都是可选的。 */

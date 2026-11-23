@@ -36,7 +36,7 @@ export class GlmAdapter implements ModelAdapter {
 			return dropReasoningEffort(request, context, '该模型不具备思考能力');
 		}
 
-		const helperRequest = shouldDisableThinking(classifyRequest(request));
+		const helperRequest = context.disableThinking === true || shouldDisableThinking(classifyRequest(request));
 		const invalidEffort = isThinkingDisabled(readThinkingEffort(request, context));
 		// 强制思考的型号关不掉：传输会失败，因此关不了就不关
 		const disable = !forcedThinking(model.id) && (helperRequest || invalidEffort);
