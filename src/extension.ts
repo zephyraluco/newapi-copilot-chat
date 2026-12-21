@@ -18,11 +18,12 @@ import { createDefaultAdapterRegistry } from './protocol/registry';
 import { registerCommands, type CommandDeps } from './provider/commands';
 import { ConfigService } from './provider/config';
 import { classifySettingsChange } from './utils/settings';
-import { VENDOR_ID, initRuntimeInfo, runtimeInfo } from './utils/consts';
+import { VENDOR_ID, EXTENSION_ID, initRuntimeInfo, runtimeInfo } from './utils/consts';
 import { safeJsonParse } from './utils/json';
 import { Logger, LoggerService } from './provider/logger';
 import { MODEL_DATASET_DIR, MODEL_DATASET_FILE, installModelDataset } from './models/dataset';
 import { NewApiChatProvider } from './provider/chatProvider';
+import { createMementoCatalogCache } from './provider/cacheStore';
 import { SessionRegistry } from './application/session';
 import { NewApiStatusBar } from './provider/statusBar';
 import { readModelStatus } from './application/modelStatus';
@@ -96,6 +97,10 @@ export function activate(context: vscode.ExtensionContext): void {
 		logger: logger.child('session'),
 		getModelSettings: () => config.settings.models,
 		getRequestSettings: () => config.settings.request,
+		catalogCache: target => createMementoCatalogCache(
+			context.globalState,
+			`${EXTENSION_ID}.models.${target.key}`,
+		),
 	});
 	const siteHealth = new SiteHealthService(sessions, logger.child('site-health'));
 	const usage = new UsageTracker();

@@ -24,8 +24,8 @@ import {
 /**
  * 模型配置中的一项。
  *
- * 只声明本扩展用到的字段；VS Code 还认 `enumItemLabels` / `enumDescriptions` 与
- * `defaultSnippets`，本扩展不使用。
+ * 只声明本扩展用到的字段；VS Code 还认 `enumDescriptions` 与 `defaultSnippets`，
+ * 本扩展不使用。
  */
 export interface ModelConfigurationProperty {
 	readonly type: 'string' | 'number' | 'boolean';
@@ -33,6 +33,8 @@ export interface ModelConfigurationProperty {
 	readonly description?: string;
 	/** 候选项；没有它就不会渲染控件 */
 	readonly enum?: readonly (string | number)[];
+	/** 候选项的显示文字；顺序与 `enum` 一致 */
+	readonly enumItemLabels?: readonly string[];
 	/** 预选项；会被 VS Code 带进每一次请求 */
 	readonly default?: string | number | boolean;
 	/** `navigation` = 模型卡片主控件区，`tokens` = 上下文区 */
@@ -64,6 +66,7 @@ export function buildModelConfigurationSchema(config: ModelConfig): ModelConfigu
 				title: '思考强度',
 				description: buildEffortDescription(config),
 				enum: [...config.reasoningEfforts],
+				enumItemLabels: config.reasoningEfforts.map(effortLabel),
 				// 只在数据表给出默认档位时才声明：没有它控件就是空选中，不编造一个值
 				...(config.defaultReasoningEffort === undefined
 					? {}
@@ -72,6 +75,22 @@ export function buildModelConfigurationSchema(config: ModelConfig): ModelConfigu
 			},
 		},
 	};
+}
+
+/** 档位只影响展示文字；实际发送给上游的仍是 `enum` 里的原值。 */
+const EFFORT_LABELS: Readonly<Record<string, string>> = {
+	none: '关闭',
+	off: '关闭',
+	minimal: '最小',
+	low: '低',
+	medium: '中',
+	high: '高',
+	max: '最大',
+	xhigh: '超高',
+};
+
+function effortLabel(value: string): string {
+	return EFFORT_LABELS[value.toLowerCase()] ?? value;
 }
 
 /**

@@ -43,6 +43,11 @@ export function convertMessages(messages: readonly Message[], logger: Logger, op
 			});
 			continue;
 		}
+		if (message.role === 'system') {
+			if (!text) { skipped++; continue; }
+			result.push({ role: 'system', content: text });
+			continue;
+		}
 		const results = message.parts.filter(part => part.kind === 'result');
 		for (const tool of results) {
 			const toolParts = content(tool.parts);

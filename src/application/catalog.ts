@@ -11,6 +11,7 @@ import { describeError, describeFailureHint, type NewApiClient } from '../transp
 import { safeJsonStringify } from '../utils/json';
 import type { Logger } from '../utils/log';
 import type { ModelSettings } from '../utils/settings';
+import type { NewApiModel } from '../utils/types';
 import { buildModelConfigs, type ModelConfig } from '../models/modelConfig';
 
 /** 一次模型列表快照。 */
@@ -29,12 +30,26 @@ export interface ModelCatalogSnapshot {
 	readonly hint?: string;
 }
 
+/** 持久化缓存里保存的原始模型列表与拉取时间。 */
+export interface PersistedCatalogSnapshot {
+	readonly fetchedAt: number;
+	readonly models: readonly NewApiModel[];
+}
+
+/** 模型目录的持久化存储端口；由宿主层提供实现。 */
+export interface CatalogCacheStore {
+	load(): PersistedCatalogSnapshot | undefined;
+	save(snapshot: PersistedCatalogSnapshot): void;
+}
+
 /** A catalog belongs to one session and one fixed client. */
 export interface ModelCatalogDeps {
 	readonly logger: Logger;
 	readonly client: Pick<NewApiClient, 'listModels' | 'hasApiKey'>;
 	/** 取当前的模型相关设置 */
 	getSettings(): ModelSettings;
+	/** 可选的持久化缓存，供冷启动先返回上次成功结果 */
+	readonly cache?: CatalogCacheStore;
 }
 
 /** 拉取选项。 */
@@ -58,7 +73,9 @@ export class ModelCatalog {
 	/** 快照变化事件（含刷新失败导致的降级）。 */
 	readonly onDidChange = this.emitter.event;
 
-	constructor(private readonly deps: ModelCatalogDeps) { }
+	constructor(private readonly deps: ModelCatalogDeps) {
+		this.restore();
+	}
 
 	/** Latest discovery result, including an initial failure for the status view. */
 	get current(): ModelCatalogSnapshot | undefined {
@@ -68,8 +85,8 @@ export class ModelCatalog {
 	/**
 	 * 取模型列表。
 	 *
-	 * 命中缓存（未过期且设置未变）时直接返回；否则走一次网络请求，
-	 * 并与同时到达的其他调用共享同一个请求。
+	 * 命中缓存（未过期且设置未变）时直接返回；快照过期时先返回旧快照并后台刷新，
+	 * 避免站点不可用时阻塞模型发现。强制刷新会等待本次请求完成。
 	 *
 	 * @param options.signal 取消信号。模型列表是共享资源，接入某个调用方的信号会连带取消
 	 * 所有人的请求，因此 provider 层不传该参数。
@@ -79,11 +96,16 @@ export class ModelCatalog {
 		const settings = this.deps.getSettings();
 		const force = options.force === true;
 
-		if (!force && this.snapshot !== undefined && Date.now() - this.snapshot.fetchedAt < settings.cacheTtlMs) {
+		if (!force && this.snapshot !== undefined) {
+			if (Date.now() - this.snapshot.fetchedAt < settings.cacheTtlMs) {
+				return this.snapshot;
+			}
+			// 过期快照先返回，后台刷新；不接入调用方信号，避免调用方离开后中断共享刷新
+			this.scheduleRefresh(settings, this.generation);
 			return this.snapshot;
 		}
 		// 从未成功过且刚失败过：退避，避免反复调用打爆网关
-		if (!force && this.snapshot === undefined && this.lastFailure !== undefined
+		if (!force && this.lastFailure !== undefined
 			&& Date.now() - this.lastFailure.at < FAILURE_BACKOFF_MS) {
 			return this.lastFailure.snapshot;
 		}
@@ -92,12 +114,7 @@ export class ModelCatalog {
 		}
 
 		const generation = this.generation;
-		const pending = this.refresh(settings, options.signal, generation)
-			.finally(() => {
-				if (this.inFlight === pending) { this.inFlight = undefined; }
-			});
-		this.inFlight = pending;
-		return await pending;
+		return await this.trackRefresh(this.refresh(settings, options.signal, generation));
 	}
 
 	/** 丢弃缓存，下次 `getModels` 会强制刷新。 */
@@ -115,6 +132,55 @@ export class ModelCatalog {
 	}
 
 	/* ---------------------------------------------------------------------- */
+
+	/** 冷启动：先恢复上次成功拉取的原始模型列表，之后按 TTL 正常刷新。 */
+	private restore(): void {
+		const persisted = this.deps.cache?.load();
+		if (persisted === undefined || persisted.models.length === 0 || !Number.isFinite(persisted.fetchedAt)) {
+			return;
+		}
+		try {
+			const built = buildModelConfigs(persisted.models, {
+				settings: this.deps.getSettings(),
+				logger: this.deps.logger,
+			});
+			if (built.configs.length === 0) {
+				return;
+			}
+			this.snapshot = { models: built.configs, fetchedAt: persisted.fetchedAt };
+			this.deps.logger.debug(`已恢复缓存的模型列表：${built.configs.length} 个`);
+		} catch (error) {
+			this.deps.logger.warn('恢复缓存的模型列表失败，已忽略', error);
+		}
+	}
+
+	/** 保存本次成功拉取的原始模型列表；失败不影响内存结果。 */
+	private saveCache(models: readonly NewApiModel[], fetchedAt: number): void {
+		const cache = this.deps.cache;
+		if (cache === undefined) { return; }
+		try {
+			cache.save({ models, fetchedAt });
+		} catch (error) {
+			this.deps.logger.warn('保存模型列表缓存失败', error);
+		}
+	}
+
+	/** 后台刷新：不返回给调用方，结果通过 `onDidChange` 通知。 */
+	private scheduleRefresh(settings: ModelSettings, generation: number): void {
+		if (this.inFlight !== undefined) { return; }
+		const pending = this.trackRefresh(this.refresh(settings, undefined, generation));
+		// refresh 会处理预期错误；这里兜底，避免异常变成未处理的 Promise 拒绝
+		void pending.catch(error => this.deps.logger.error('后台刷新模型列表失败', error));
+	}
+
+	/** 登记在途刷新并保证结束时清理，不覆盖后来启动的新任务。 */
+	private trackRefresh(source: Promise<ModelCatalogSnapshot>): Promise<ModelCatalogSnapshot> {
+		const pending = source.finally(() => {
+			if (this.inFlight === pending) { this.inFlight = undefined; }
+		});
+		this.inFlight = pending;
+		return pending;
+	}
 
 	private async refresh(
 		settings: ModelSettings,
@@ -137,6 +203,7 @@ export class ModelCatalog {
 			const previous = this.snapshot;
 			this.snapshot = snapshot;
 			this.lastFailure = undefined;
+			this.saveCache(raw, snapshot.fetchedAt);
 			logger.debug(
 				`模型列表已刷新：${built.configs.length}/${raw.length} 可用，` +
 				`耗时 ${Date.now() - startedAt}ms`,

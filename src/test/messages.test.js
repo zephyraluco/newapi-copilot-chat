@@ -74,6 +74,18 @@ test('名为 system 的用户消息被提升为 system 角色', () => {
 	]);
 });
 
+test('System 角色的消息保持 system 角色', () => {
+	const result = convertMessages([
+		{ role: vscode.LanguageModelChatMessageRole.System, content: [text('你是助手')] },
+		userMessage([text('你好')]),
+	], logger);
+
+	assert.deepEqual(result.messages, [
+		{ role: 'system', content: '你是助手' },
+		{ role: 'user', content: '你好' },
+	]);
+});
+
 test('空消息被跳过并计数', () => {
 	const result = convertMessages([
 		userMessage([text('')]),

@@ -351,11 +351,30 @@ function toModelInformation(config: ModelConfig, target: ProviderTarget): NewApi
  */
 function toLanguageModelError(error: unknown): Error {
 	const message = describeError(error);
-	const result = error instanceof HttpError && error.isAuthError
-		? vscode.LanguageModelError.NoPermissions(message)
-		: error instanceof HttpError && error.isNotFound
-			? vscode.LanguageModelError.NotFound(message)
-			: new Error(message);
+	let result: Error;
+	if (error instanceof HttpError && error.status === 429) {
+		result = createRateLimitedError(message, error.retryAfterMs) ?? new Error(message);
+	} else if (error instanceof HttpError && error.isAuthError) {
+		result = vscode.LanguageModelError.NoPermissions(message);
+	} else if (error instanceof HttpError && error.isNotFound) {
+		result = vscode.LanguageModelError.NotFound(message);
+	} else {
+		result = new Error(message);
+	}
 	result.stack = undefined;
 	return result;
+}
+
+type RateLimitedErrorFactory = (message?: string, retryAfter?: number) => Error;
+
+/**
+ * `LanguageModelError.RateLimited` 仍在 proposal 里，旧宿主没有这个工厂方法。
+ * 运行时探测，宿主支持时让 VS Code 按 `retryAfterMs` 处理限流。
+ */
+function createRateLimitedError(message: string, retryAfterMs?: number): Error | undefined {
+	const factory = (vscode.LanguageModelError as unknown as { RateLimited?: RateLimitedErrorFactory }).RateLimited;
+	if (typeof factory !== 'function') {
+		return undefined;
+	}
+	return factory.call(vscode.LanguageModelError, message, retryAfterMs);
 }

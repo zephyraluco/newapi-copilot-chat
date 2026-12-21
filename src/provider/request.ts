@@ -1,4 +1,4 @@
-import type * as vscode from 'vscode';
+import * as vscode from 'vscode';
 import type { AdapterRegistry } from '../protocol/registry';
 import type { NewApiSettings } from '../utils/settings';
 import type { Logger } from '../utils/log';
@@ -19,5 +19,6 @@ export function prepareChatRequest(input: {
 	return prepareNormalizedRequest({ ...input, settings: input.settings.request,
 		messages: input.messages.map(normalizeMessage),
 		tools: input.config.toolCalling ? convertTools(input.options.tools, input.logger) : undefined,
-		reasoningEffort: effort.effort });
+		reasoningEffort: effort.effort,
+		toolMode: input.options.toolMode === vscode.LanguageModelChatToolMode.Required ? 'required' : 'auto' });
 }

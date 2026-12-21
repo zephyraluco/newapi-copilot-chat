@@ -14,6 +14,7 @@ export function prepareChatRequest(input: {
 	messages: readonly Message[];
 	tools?: ChatToolDefinition[];
 	reasoningEffort?: string;
+	toolMode?: 'auto' | 'required';
 	adapters: AdapterRegistry;
 	logger: Logger;
 }): { request: ChatCompletionRequest; echoReasoningContent: boolean; hasImages: boolean } {
@@ -34,7 +35,7 @@ export function prepareChatRequest(input: {
 		messages: converted.messages,
 		stream: true,
 		max_tokens: config.maxOutputTokens,
-		...(tools ? { tools, tool_choice: 'auto' as const } : {}),
+		...(tools ? { tools, tool_choice: input.toolMode ?? 'auto' } : {}),
 	};
 	for (const [key, value] of Object.entries(settings.extraBody)) {
 		if (!PROTECTED_REQUEST_KEYS.has(key) && value !== undefined) {
