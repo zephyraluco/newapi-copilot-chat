@@ -1,17 +1,17 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
-  "generatedAt": "2026-10-15T10:24:03.592Z",
-  "totalFetched": 462,
-  "count": 225,
+  "generatedAt": "2026-12-22T02:34:48.456Z",
+  "totalFetched": 488,
+  "count": 219,
   "dropped": {
     "invalidEntry": 0,
-    "vendor": 163,
-    "variant": 73,
+    "vendor": 169,
+    "variant": 100,
     "noTextInput": 0,
     "noTextOutput": 0,
     "noContextWindow": 0,
     "noMaxOutput": 0,
-    "expired": 1,
+    "expired": 0,
     "belowMinContext": 0,
     "duplicate": 0
   },
@@ -39,6 +39,25 @@
       "id": "claude-fable-5.1",
       "vendor": "Anthropic",
       "displayName": "Claude Fable 5.1",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "high",
+      "samplingParams": "never"
+    },
+    {
+      "id": "claude-fable-5.2",
+      "vendor": "Anthropic",
+      "displayName": "Claude Fable 5.2",
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "imageInput": true,
@@ -97,7 +116,8 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "medium",
       "samplingParams": "never"
@@ -116,9 +136,67 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "claude-mythos-5",
+      "vendor": "Anthropic",
+      "displayName": "Claude Mythos 5",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "high",
+      "samplingParams": "never"
+    },
+    {
+      "id": "claude-mythos-5.1",
+      "vendor": "Anthropic",
+      "displayName": "Claude Mythos 5.1",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "high",
+      "samplingParams": "never"
+    },
+    {
+      "id": "claude-mythos-5.2",
+      "vendor": "Anthropic",
+      "displayName": "Claude Mythos 5.2",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "high",
       "samplingParams": "never"
     },
     {
@@ -154,7 +232,8 @@
         "max",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -172,7 +251,8 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high",
       "samplingParams": "never"
@@ -191,7 +271,8 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high",
       "samplingParams": "never"
@@ -210,7 +291,8 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high",
       "samplingParams": "never"
@@ -235,6 +317,25 @@
       "samplingParams": "never"
     },
     {
+      "id": "claude-opus-5.6",
+      "vendor": "Anthropic",
+      "displayName": "Claude Opus 5.6",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
       "id": "claude-opus-latest",
       "vendor": "Anthropic",
       "displayName": "Claude Opus Latest",
@@ -250,7 +351,7 @@
         "medium",
         "low"
       ],
-      "defaultReasoningEffort": "high",
+      "defaultReasoningEffort": "medium",
       "samplingParams": "never"
     },
     {
@@ -276,7 +377,8 @@
         "max",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "medium"
     },
@@ -294,7 +396,8 @@
         "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high",
       "samplingParams": "never"
@@ -319,6 +422,25 @@
       "samplingParams": "never"
     },
     {
+      "id": "claude-sonnet-5.6",
+      "vendor": "Anthropic",
+      "displayName": "Claude Sonnet 5.6",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
       "id": "claude-sonnet-latest",
       "vendor": "Anthropic",
       "displayName": "Claude Sonnet Latest",
@@ -334,15 +456,15 @@
         "medium",
         "low"
       ],
-      "defaultReasoningEffort": "high",
+      "defaultReasoningEffort": "medium",
       "samplingParams": "never"
     },
     {
       "id": "deepseek-chat",
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V3",
-      "contextWindow": 163840,
-      "maxOutputTokens": 16384,
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": false
@@ -351,8 +473,8 @@
       "id": "deepseek-chat-v3-0324",
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V3 0324",
-      "contextWindow": 128000,
-      "maxOutputTokens": 115200,
+      "contextWindow": 163840,
+      "maxOutputTokens": 147456,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": false
@@ -362,7 +484,7 @@
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V3.1",
       "contextWindow": 163840,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 147456,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true
@@ -379,7 +501,8 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -395,19 +518,10 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "deepseek-r1",
-      "vendor": "DeepSeek",
-      "displayName": "R1",
-      "contextWindow": 64000,
-      "maxOutputTokens": 16000,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
     },
     {
       "id": "deepseek-r1-0528",
@@ -453,14 +567,15 @@
       "id": "deepseek-v4-flash",
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V4 Flash 0423",
-      "contextWindow": 1048575,
-      "maxOutputTokens": 943717,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 393216,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
         "xhigh",
-        "high"
+        "high",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -469,14 +584,15 @@
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V4 Flash 0731",
       "contextWindow": 1048576,
-      "maxOutputTokens": 943718,
+      "maxOutputTokens": 384000,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -485,14 +601,15 @@
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V4 Flash Latest",
       "contextWindow": 1048576,
-      "maxOutputTokens": 943718,
+      "maxOutputTokens": 384000,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -508,7 +625,8 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -516,14 +634,15 @@
       "id": "deepseek-v4-pro",
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V4 Pro 0423",
-      "contextWindow": 1024000,
-      "maxOutputTokens": 384000,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 393216,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
         "xhigh",
-        "high"
+        "high",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -539,7 +658,8 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -548,26 +668,51 @@
       "vendor": "DeepSeek",
       "displayName": "DeepSeek V4.1 Flash",
       "contextWindow": 1048576,
-      "maxOutputTokens": 384000,
+      "maxOutputTokens": 943718,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
     {
-      "id": "gemini-2.5-flash",
-      "vendor": "Google",
-      "displayName": "Gemini 2.5 Flash",
+      "id": "deepseek-v4.1-flash-1017",
+      "vendor": "DeepSeek",
+      "displayName": "DeepSeek V4.1 Flash 1017",
       "contextWindow": 1048576,
-      "maxOutputTokens": 65535,
+      "maxOutputTokens": 393216,
       "imageInput": true,
       "toolCalling": true,
-      "reasoning": true
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "high"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "vendor": "DeepSeek",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "high"
     },
     {
       "id": "gemini-2.5-flash-image",
@@ -585,16 +730,6 @@
       "displayName": "Gemini 2.5 Flash Lite",
       "contextWindow": 1048576,
       "maxOutputTokens": 65535,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "gemini-2.5-pro",
-      "vendor": "Google",
-      "displayName": "Gemini 2.5 Pro",
-      "contextWindow": 1048576,
-      "maxOutputTokens": 65536,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -622,7 +757,8 @@
         "high",
         "medium",
         "low",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "medium"
     },
@@ -650,14 +786,15 @@
       "id": "gemini-3.1-flash-image",
       "vendor": "Google",
       "displayName": "Nano Banana 2 (Gemini 3.1 Flash Image)",
-      "contextWindow": 131072,
-      "maxOutputTokens": 32768,
+      "contextWindow": 65536,
+      "maxOutputTokens": 58982,
       "imageInput": true,
       "toolCalling": false,
       "reasoning": true,
       "supportsReasoningEffort": [
         "high",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
     },
@@ -672,7 +809,8 @@
       "reasoning": true,
       "supportsReasoningEffort": [
         "high",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
     },
@@ -689,7 +827,8 @@
         "high",
         "medium",
         "low",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
     },
@@ -704,7 +843,8 @@
       "reasoning": true,
       "supportsReasoningEffort": [
         "high",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
     },
@@ -721,7 +861,8 @@
         "high",
         "medium",
         "low",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
     },
@@ -845,7 +986,73 @@
       "vendor": "Google",
       "displayName": "Gemini 4 Argon",
       "contextWindow": 1048576,
-      "maxOutputTokens": 65536,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "vendor": "Google",
+      "displayName": "Gemini 4 Carbon",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "vendor": "Google",
+      "displayName": "Gemini 4 Hydrogen",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-4-neon",
+      "vendor": "Google",
+      "displayName": "Gemini 4 Neon",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-carbon-latest",
+      "vendor": "Google",
+      "displayName": "Gemini Carbon Latest",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
@@ -866,9 +1073,47 @@
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
+        "xhigh",
         "high",
         "medium",
-        "low"
+        "low",
+        "minimal"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-helium",
+      "vendor": "Google",
+      "displayName": "Gemini Helium",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "medium",
+        "low",
+        "minimal"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-helium-latest",
+      "vendor": "Google",
+      "displayName": "Gemini Helium Latest",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "medium",
+        "low",
+        "minimal"
       ],
       "defaultReasoningEffort": "medium"
     },
@@ -883,16 +1128,80 @@
       "reasoning": true,
       "supportsReasoningEffort": [
         "high",
-        "minimal"
+        "minimal",
+        "none"
       ],
       "defaultReasoningEffort": "minimal"
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "vendor": "Google",
+      "displayName": "Nano Banana 3",
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "high",
+        "minimal",
+        "none"
+      ],
+      "defaultReasoningEffort": "minimal"
+    },
+    {
+      "id": "gemini-neon-latest",
+      "vendor": "Google",
+      "displayName": "Gemini Neon Latest",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium"
+    },
+    {
+      "id": "gemini-omni-1.1-flash",
+      "vendor": "Google",
+      "displayName": "Gemini Omni 1.1 Flash",
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": false,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "high",
+        "low"
+      ],
+      "defaultReasoningEffort": "low"
+    },
+    {
+      "id": "gemini-omni-1.2-flash",
+      "vendor": "Google",
+      "displayName": "Gemini Omni 1.2 Flash",
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": false,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "high",
+        "low"
+      ],
+      "defaultReasoningEffort": "low"
     },
     {
       "id": "gemini-pro-latest",
       "vendor": "Google",
       "displayName": "Gemini Pro Latest",
       "contextWindow": 1048576,
-      "maxOutputTokens": 65536,
+      "maxOutputTokens": 943718,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
@@ -928,7 +1237,7 @@
       "vendor": "Google",
       "displayName": "Gemma 3 27B",
       "contextWindow": 131072,
-      "maxOutputTokens": 117964,
+      "maxOutputTokens": 16384,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": false
@@ -938,7 +1247,7 @@
       "vendor": "Google",
       "displayName": "Gemma 3 4B",
       "contextWindow": 131072,
-      "maxOutputTokens": 16384,
+      "maxOutputTokens": 117964,
       "imageInput": true,
       "toolCalling": false,
       "reasoning": false
@@ -964,32 +1273,12 @@
       "reasoning": true
     },
     {
-      "id": "glm-4.5",
-      "vendor": "Z.ai",
-      "displayName": "GLM 4.5",
-      "contextWindow": 131072,
-      "maxOutputTokens": 98304,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
       "id": "glm-4.5-air",
       "vendor": "Z.ai",
       "displayName": "GLM 4.5 Air",
       "contextWindow": 131072,
       "maxOutputTokens": 98304,
       "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "glm-4.5v",
-      "vendor": "Z.ai",
-      "displayName": "GLM 4.5V",
-      "contextWindow": 65536,
-      "maxOutputTokens": 16384,
-      "imageInput": true,
       "toolCalling": true,
       "reasoning": true
     },
@@ -1037,18 +1326,8 @@
       "id": "glm-5",
       "vendor": "Z.ai",
       "displayName": "GLM 5",
-      "contextWindow": 202752,
-      "maxOutputTokens": 131072,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "glm-5-turbo",
-      "vendor": "Z.ai",
-      "displayName": "GLM 5 Turbo",
-      "contextWindow": 202752,
-      "maxOutputTokens": 131072,
+      "contextWindow": 198000,
+      "maxOutputTokens": 128000,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true
@@ -1074,7 +1353,8 @@
       "reasoning": true,
       "supportsReasoningEffort": [
         "xhigh",
-        "high"
+        "high",
+        "none"
       ],
       "defaultReasoningEffort": "high"
     },
@@ -1083,7 +1363,7 @@
       "vendor": "Z.ai",
       "displayName": "GLM 5.3",
       "contextWindow": 1048576,
-      "maxOutputTokens": 131072,
+      "maxOutputTokens": 943718,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
@@ -1099,7 +1379,7 @@
       "vendor": "Z.ai",
       "displayName": "GLM 5.3 Flash",
       "contextWindow": 1048576,
-      "maxOutputTokens": 131072,
+      "maxOutputTokens": 943718,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
@@ -1127,12 +1407,44 @@
       "defaultReasoningEffort": "max"
     },
     {
+      "id": "glm-5.3-flashx-legal",
+      "vendor": "Z.ai",
+      "displayName": "GLM 5.3 FlashX Legal",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 131072,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low"
+      ],
+      "defaultReasoningEffort": "max"
+    },
+    {
       "id": "glm-5.3-prime",
       "vendor": "Z.ai",
       "displayName": "GLM 5.3 Prime",
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "imageInput": false,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low"
+      ],
+      "defaultReasoningEffort": "max"
+    },
+    {
+      "id": "glm-5.4",
+      "vendor": "Z.ai",
+      "displayName": "GLM 5.4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
@@ -1173,8 +1485,8 @@
       "vendor": "Z.ai",
       "displayName": "GLM Latest",
       "contextWindow": 1048576,
-      "maxOutputTokens": 131072,
-      "imageInput": false,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
@@ -1183,66 +1495,6 @@
         "low"
       ],
       "defaultReasoningEffort": "max"
-    },
-    {
-      "id": "gpt-3.5-turbo",
-      "vendor": "OpenAI",
-      "displayName": "GPT-3.5 Turbo",
-      "contextWindow": 16385,
-      "maxOutputTokens": 4096,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "gpt-3.5-turbo-0613",
-      "vendor": "OpenAI",
-      "displayName": "GPT-3.5 Turbo (older v0613)",
-      "contextWindow": 4095,
-      "maxOutputTokens": 3685,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "gpt-3.5-turbo-16k",
-      "vendor": "OpenAI",
-      "displayName": "GPT-3.5 Turbo 16k",
-      "contextWindow": 16385,
-      "maxOutputTokens": 4096,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "gpt-3.5-turbo-instruct",
-      "vendor": "OpenAI",
-      "displayName": "GPT-3.5 Turbo Instruct",
-      "contextWindow": 4095,
-      "maxOutputTokens": 3685,
-      "imageInput": false,
-      "toolCalling": false,
-      "reasoning": false
-    },
-    {
-      "id": "gpt-4",
-      "vendor": "OpenAI",
-      "displayName": "GPT-4",
-      "contextWindow": 8191,
-      "maxOutputTokens": 4096,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "gpt-4-turbo",
-      "vendor": "OpenAI",
-      "displayName": "GPT-4 Turbo",
-      "contextWindow": 128000,
-      "maxOutputTokens": 4096,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": false
     },
     {
       "id": "gpt-4.1",
@@ -1269,7 +1521,7 @@
       "vendor": "OpenAI",
       "displayName": "GPT-4.1 Nano",
       "contextWindow": 1047576,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 942818,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": false
@@ -1353,31 +1605,11 @@
       "samplingParams": "never"
     },
     {
-      "id": "gpt-5-image",
-      "vendor": "OpenAI",
-      "displayName": "GPT-5 Image",
-      "contextWindow": 400000,
-      "maxOutputTokens": 128000,
-      "imageInput": true,
-      "toolCalling": false,
-      "reasoning": true
-    },
-    {
-      "id": "gpt-5-image-mini",
-      "vendor": "OpenAI",
-      "displayName": "GPT-5 Image Mini",
-      "contextWindow": 400000,
-      "maxOutputTokens": 128000,
-      "imageInput": true,
-      "toolCalling": false,
-      "reasoning": true
-    },
-    {
       "id": "gpt-5-mini",
       "vendor": "OpenAI",
       "displayName": "GPT-5 Mini",
       "contextWindow": 400000,
-      "maxOutputTokens": 128000,
+      "maxOutputTokens": 360000,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
@@ -1395,7 +1627,7 @@
       "vendor": "OpenAI",
       "displayName": "GPT-5 Nano",
       "contextWindow": 400000,
-      "maxOutputTokens": 128000,
+      "maxOutputTokens": 360000,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
@@ -1406,21 +1638,6 @@
         "minimal"
       ],
       "defaultReasoningEffort": "medium",
-      "samplingParams": "never"
-    },
-    {
-      "id": "gpt-5-pro",
-      "vendor": "OpenAI",
-      "displayName": "GPT-5 Pro",
-      "contextWindow": 400000,
-      "maxOutputTokens": 128000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high"
-      ],
-      "defaultReasoningEffort": "high",
       "samplingParams": "never"
     },
     {
@@ -1438,7 +1655,7 @@
         "low",
         "none"
       ],
-      "defaultReasoningEffort": "none",
+      "defaultReasoningEffort": "medium",
       "samplingParams": "never"
     },
     {
@@ -1702,6 +1919,26 @@
         "xhigh",
         "high",
         "medium"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-5.6-cyber",
+      "vendor": "OpenAI",
+      "displayName": "GPT-5.6 Cyber",
+      "contextWindow": 400000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "medium",
       "samplingParams": "never"
@@ -1983,6 +2220,151 @@
       "samplingParams": "never"
     },
     {
+      "id": "gpt-6.1-terra",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.1 Terra",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.1-terra-pro",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.1 Terra Pro",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.2 Astra",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.2-astra-pro",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.2 Astra Pro",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.2-cyber",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.2 Cyber",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": false,
+      "toolCalling": false,
+      "reasoning": true,
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.2 Sol",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.2-sol-pro",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.2 Sol Pro",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "vendor": "OpenAI",
+      "displayName": "GPT-6.3 Astra",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "xhigh",
+        "high",
+        "medium",
+        "low"
+      ],
+      "defaultReasoningEffort": "medium",
+      "samplingParams": "never"
+    },
+    {
       "id": "gpt-astra-latest",
       "vendor": "OpenAI",
       "displayName": "GPT Astra Latest",
@@ -2076,7 +2458,7 @@
       "vendor": "OpenAI",
       "displayName": "gpt-oss-120b",
       "contextWindow": 131072,
-      "maxOutputTokens": 65536,
+      "maxOutputTokens": 117964,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
@@ -2092,7 +2474,7 @@
       "vendor": "OpenAI",
       "displayName": "gpt-oss-20b",
       "contextWindow": 131072,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 117964,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
@@ -2153,120 +2535,6 @@
       "samplingParams": "never"
     },
     {
-      "id": "grok-4.20",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.20",
-      "contextWindow": 2000000,
-      "maxOutputTokens": 1800000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "grok-4.20-multi-agent",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.20 Multi-Agent",
-      "contextWindow": 2000000,
-      "maxOutputTokens": 1800000,
-      "imageInput": true,
-      "toolCalling": false,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "xhigh",
-        "high",
-        "medium",
-        "low"
-      ],
-      "defaultReasoningEffort": "medium"
-    },
-    {
-      "id": "grok-4.3",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.3",
-      "contextWindow": 1000000,
-      "maxOutputTokens": 900000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high",
-        "medium",
-        "low",
-        "none"
-      ],
-      "defaultReasoningEffort": "low"
-    },
-    {
-      "id": "grok-4.5",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.5",
-      "contextWindow": 500000,
-      "maxOutputTokens": 450000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high",
-        "medium",
-        "low"
-      ],
-      "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "grok-4.6",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.6",
-      "contextWindow": 500000,
-      "maxOutputTokens": 450000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "xhigh",
-        "high",
-        "medium",
-        "low"
-      ],
-      "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "grok-4.7",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok 4.7",
-      "contextWindow": 500000,
-      "maxOutputTokens": 450000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "xhigh",
-        "high",
-        "medium",
-        "low"
-      ],
-      "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "grok-build-0.1",
-      "vendor": "SpaceXAI",
-      "displayName": "Grok Build 0.1",
-      "contextWindow": 256000,
-      "maxOutputTokens": 230400,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "hunyuan-a13b-instruct",
-      "vendor": "Tencent",
-      "displayName": "Hunyuan A13B Instruct",
-      "contextWindow": 131072,
-      "maxOutputTokens": 117964,
-      "imageInput": false,
-      "toolCalling": false,
-      "reasoning": true
-    },
-    {
       "id": "hy-mt2-1.8b",
       "vendor": "Tencent",
       "displayName": "Hy-MT2-1.8B",
@@ -2297,44 +2565,12 @@
       "reasoning": false
     },
     {
-      "id": "hy3",
+      "id": "hy4",
       "vendor": "Tencent",
-      "displayName": "Hy3",
-      "contextWindow": 262144,
-      "maxOutputTokens": 128000,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high",
-        "low",
-        "none"
-      ],
-      "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "hy3-preview",
-      "vendor": "Tencent",
-      "displayName": "Hy3 preview",
-      "contextWindow": 262144,
-      "maxOutputTokens": 235929,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high",
-        "low",
-        "none"
-      ],
-      "defaultReasoningEffort": "high"
-    },
-    {
-      "id": "hy4-preview",
-      "vendor": "Tencent",
-      "displayName": "Hy4 preview",
+      "displayName": "Hy4",
       "contextWindow": 1048576,
-      "maxOutputTokens": 64000,
-      "imageInput": false,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
       "toolCalling": true,
       "reasoning": true,
       "supportsReasoningEffort": [
@@ -2345,32 +2581,12 @@
       "defaultReasoningEffort": "high"
     },
     {
-      "id": "kimi-k2",
-      "vendor": "MoonshotAI",
-      "displayName": "Kimi K2 0711",
-      "contextWindow": 131072,
-      "maxOutputTokens": 98304,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "kimi-k2-0905",
-      "vendor": "MoonshotAI",
-      "displayName": "Kimi K2 0905",
-      "contextWindow": 262144,
-      "maxOutputTokens": 98304,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "kimi-k2-thinking",
-      "vendor": "MoonshotAI",
-      "displayName": "Kimi K2 Thinking",
-      "contextWindow": 262144,
-      "maxOutputTokens": 98304,
-      "imageInput": false,
+      "id": "hy4-flash",
+      "vendor": "Tencent",
+      "displayName": "Hy4 flash",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
       "toolCalling": true,
       "reasoning": true
     },
@@ -2416,7 +2632,25 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "max"
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "vendor": "MoonshotAI",
+      "displayName": "Kimi K3.1 Pro",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "max"
     },
@@ -2432,7 +2666,25 @@
       "supportsReasoningEffort": [
         "max",
         "high",
-        "low"
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "max"
+    },
+    {
+      "id": "kimi-pro-latest",
+      "vendor": "MoonshotAI",
+      "displayName": "Kimi Pro Latest",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 943718,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "max",
+        "high",
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "max"
     },
@@ -2457,24 +2709,14 @@
       "reasoning": false
     },
     {
-      "id": "mimo-v2.5",
-      "vendor": "Xiaomi",
-      "displayName": "MiMo-V2.5",
+      "id": "lyria-4",
+      "vendor": "Google",
+      "displayName": "Lyria 4",
       "contextWindow": 1048576,
-      "maxOutputTokens": 131072,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
-      "id": "mimo-v2.5-pro",
-      "vendor": "Xiaomi",
-      "displayName": "MiMo-V2.5-Pro",
-      "contextWindow": 1048576,
-      "maxOutputTokens": 131072,
+      "maxOutputTokens": 65536,
       "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
+      "toolCalling": false,
+      "reasoning": false
     },
     {
       "id": "mimo-v2.6-flash",
@@ -2482,6 +2724,16 @@
       "displayName": "MiMo-V2.6-Flash",
       "contextWindow": 1048576,
       "maxOutputTokens": 131072,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true
+    },
+    {
+      "id": "mimo-v2.6-flash-mopd",
+      "vendor": "Xiaomi",
+      "displayName": "MiMo-V2.6-Flash-MOPD",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 32768,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2507,117 +2759,11 @@
       "reasoning": true
     },
     {
-      "id": "o1",
-      "vendor": "OpenAI",
-      "displayName": "o1",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o1-pro",
-      "vendor": "OpenAI",
-      "displayName": "o1-pro",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": false,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o3",
-      "vendor": "OpenAI",
-      "displayName": "o3",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o3-mini",
-      "vendor": "OpenAI",
-      "displayName": "o3 Mini",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o3-mini-high",
-      "vendor": "OpenAI",
-      "displayName": "o3 Mini High",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high"
-      ],
-      "defaultReasoningEffort": "high",
-      "samplingParams": "never"
-    },
-    {
-      "id": "o3-pro",
-      "vendor": "OpenAI",
-      "displayName": "o3 Pro",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o4-mini",
-      "vendor": "OpenAI",
-      "displayName": "o4 Mini",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "samplingParams": "never"
-    },
-    {
-      "id": "o4-mini-high",
-      "vendor": "OpenAI",
-      "displayName": "o4 Mini High",
-      "contextWindow": 200000,
-      "maxOutputTokens": 100000,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true,
-      "supportsReasoningEffort": [
-        "high"
-      ],
-      "defaultReasoningEffort": "high",
-      "samplingParams": "never"
-    },
-    {
       "id": "qwen-2.5-72b-instruct",
       "vendor": "Qwen",
       "displayName": "Qwen2.5 72B Instruct",
       "contextWindow": 32768,
       "maxOutputTokens": 16384,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": false
-    },
-    {
-      "id": "qwen-2.5-7b-instruct",
-      "vendor": "Qwen",
-      "displayName": "Qwen2.5 7B Instruct",
-      "contextWindow": 32768,
-      "maxOutputTokens": 29491,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": false
@@ -2667,20 +2813,10 @@
       "vendor": "Qwen",
       "displayName": "Qwen3 235B A22B Instruct 2507",
       "contextWindow": 262144,
-      "maxOutputTokens": 16384,
+      "maxOutputTokens": 235929,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": false
-    },
-    {
-      "id": "qwen3-235b-a22b-thinking-2507",
-      "vendor": "Qwen",
-      "displayName": "Qwen3 235B A22B Thinking 2507",
-      "contextWindow": 128000,
-      "maxOutputTokens": 16384,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
     },
     {
       "id": "qwen3-30b-a3b",
@@ -2763,21 +2899,11 @@
       "reasoning": false
     },
     {
-      "id": "qwen3-next-80b-a3b-thinking",
-      "vendor": "Qwen",
-      "displayName": "Qwen3 Next 80B A3B Thinking",
-      "contextWindow": 262144,
-      "maxOutputTokens": 235929,
-      "imageInput": false,
-      "toolCalling": true,
-      "reasoning": true
-    },
-    {
       "id": "qwen3-vl-235b-a22b-instruct",
       "vendor": "Qwen",
       "displayName": "Qwen3 VL 235B A22B Instruct",
-      "contextWindow": 131072,
-      "maxOutputTokens": 32768,
+      "contextWindow": 262144,
+      "maxOutputTokens": 235929,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": false
@@ -2791,16 +2917,6 @@
       "imageInput": true,
       "toolCalling": true,
       "reasoning": false
-    },
-    {
-      "id": "qwen3-vl-30b-a3b-thinking",
-      "vendor": "Qwen",
-      "displayName": "Qwen3 VL 30B A3B Thinking",
-      "contextWindow": 262144,
-      "maxOutputTokens": 235929,
-      "imageInput": true,
-      "toolCalling": true,
-      "reasoning": true
     },
     {
       "id": "qwen3-vl-8b-instruct",
@@ -2836,8 +2952,8 @@
       "id": "qwen3.5-35b-a3b",
       "vendor": "Qwen",
       "displayName": "Qwen3.5-35B-A3B",
-      "contextWindow": 256000,
-      "maxOutputTokens": 16384,
+      "contextWindow": 262144,
+      "maxOutputTokens": 131072,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2847,7 +2963,7 @@
       "vendor": "Qwen",
       "displayName": "Qwen3.5 397B A17B",
       "contextWindow": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 81920,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2856,8 +2972,8 @@
       "id": "qwen3.5-9b",
       "vendor": "Qwen",
       "displayName": "Qwen3.5-9B",
-      "contextWindow": 256000,
-      "maxOutputTokens": 32768,
+      "contextWindow": 262144,
+      "maxOutputTokens": 40960,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2897,7 +3013,7 @@
       "vendor": "Qwen",
       "displayName": "Qwen3.6 27B",
       "contextWindow": 262144,
-      "maxOutputTokens": 81920,
+      "maxOutputTokens": 32768,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2907,7 +3023,7 @@
       "vendor": "Qwen",
       "displayName": "Qwen3.6 35B A3B",
       "contextWindow": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 65536,
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
@@ -2967,7 +3083,7 @@
       "vendor": "Qwen",
       "displayName": "Qwen3.8 2.4T A95B",
       "contextWindow": 1000000,
-      "maxOutputTokens": 131072,
+      "maxOutputTokens": 900000,
       "imageInput": false,
       "toolCalling": true,
       "reasoning": true,
@@ -2990,7 +3106,8 @@
       "supportsReasoningEffort": [
         "xhigh",
         "medium",
-        "low"
+        "low",
+        "none"
       ],
       "defaultReasoningEffort": "xhigh"
     },
@@ -3049,6 +3166,40 @@
       "imageInput": true,
       "toolCalling": true,
       "reasoning": true
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "vendor": "Qwen",
+      "displayName": "Qwen4 35B A3B",
+      "contextWindow": 500000,
+      "maxOutputTokens": 65536,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "high"
+    },
+    {
+      "id": "qwen4-max",
+      "vendor": "Qwen",
+      "displayName": "Qwen4 Max",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072,
+      "imageInput": true,
+      "toolCalling": true,
+      "reasoning": true,
+      "supportsReasoningEffort": [
+        "xhigh",
+        "high",
+        "low",
+        "none"
+      ],
+      "defaultReasoningEffort": "high"
     }
   ]
 }
