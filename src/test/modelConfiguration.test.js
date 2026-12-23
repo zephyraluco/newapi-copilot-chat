@@ -49,6 +49,7 @@ test('buildModelConfigurationSchema：档位就是数据表里的原值，顺序
 	const schema = buildModelConfigurationSchema(model());
 
 	assert.deepEqual(propertyOf(schema).enum, ['high', 'low']);
+	assert.deepEqual(propertyOf(schema).enumItemLabels, ['高', '低']);
 	// 控件必须落在模型卡片的主控件区
 	assert.equal(propertyOf(schema).group, 'navigation');
 	assert.equal(propertyOf(schema).type, 'string');

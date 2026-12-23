@@ -51,7 +51,7 @@ class LanguageModelDataPart {
 	}
 }
 
-/** 角色枚举。`messages.ts` 只区分 Assistant，其余都当用户侧处理。 */
+/** 角色枚举。与 VS Code 运行时一致，`System` 来自 languageModelSystem proposal。 */
 const LanguageModelChatMessageRole = { User: 1, Assistant: 2, System: 3 };
 
 /** 工具选择模式。 */
@@ -137,6 +137,12 @@ class LanguageModelError extends Error {
 
 	static NotFound(message) {
 		return new LanguageModelError(message, 'NotFound');
+	}
+
+	static RateLimited(message, retryAfter) {
+		const error = new LanguageModelError(message, 'RateLimited');
+		error.retryAfter = retryAfter;
+		return error;
 	}
 }
 

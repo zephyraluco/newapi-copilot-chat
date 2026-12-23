@@ -12,6 +12,7 @@ const { modules, vscode } = load({
 	replay: './src/provider/replay',
 	flow: './src/provider/streamFlow',
 	client: './src/transport/newApiClient',
+	http: './src/transport/http',
 	provider: './src/provider/chatProvider',
 }, { vscode: createVscodeStub({ thinkingPart: true }) });
 
@@ -69,7 +70,7 @@ test('请求准备：辅助请求与默认强度按参考插件发送，协议�
 	assert.equal(request.reasoning_effort, 'high');
 	assert.equal(request.stream, true);
 	assert.equal(request.max_tokens, 8192);
-	assert.equal(request.tool_choice, 'auto');
+	assert.equal(request.tool_choice, 'required');
 	assert.deepEqual(request.tools[0].function.parameters, { type: 'object', properties: {} });
 });
 
@@ -178,6 +179,25 @@ test('Provider：同模型的并行站点请求按 targetKey 隔离，回放标�
 		for (const parts of results) {
 			assert.ok(parts.some(part => part instanceof vscode.LanguageModelDataPart));
 		}
+	} finally { provider.dispose(); }
+});
+
+test('Provider：限流错误映射为 LanguageModelError.RateLimited 并携带 retryAfter', async () => {
+	const error = new modules.http.HttpError(429, 'Too Many Requests', 'https://gateway.example/v1/chat/completions',
+		'rate limited', 'slow down', 5000);
+	const provider = new modules.provider.NewApiChatProvider({
+		logger, adapters: modules.registry.createDefaultAdapterRegistry(), getSettings: () => settings,
+		sessions: { onDidChange: () => ({ dispose() {} }), find: () => ({ client: {
+			async *streamChatCompletion() { throw error; },
+		} }) },
+	});
+	try {
+		await assert.rejects(
+			provider.provideLanguageModelChatResponse({ config, targetKey: 'site', targetLabel: 'site' },
+				[user([text('hi')])], {}, { report() {} },
+				{ isCancellationRequested: false, onCancellationRequested: () => ({ dispose() {} }) }),
+			err => err.code === 'RateLimited' && err.retryAfter === 5000 && /slow down/.test(err.message),
+		);
 	} finally { provider.dispose(); }
 });
 

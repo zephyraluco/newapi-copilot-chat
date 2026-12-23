@@ -6,9 +6,23 @@ import { readThinkingText } from './thinking';
 
 /** The only decoder of host content parts used by requests and token estimation. */
 export function normalizeMessage(message: vscode.LanguageModelChatRequestMessage): Message {
-	return { role: message.role === vscode.LanguageModelChatMessageRole.Assistant ? 'assistant' : 'user',
+	return { role: normalizeRole(message.role),
 		name: message.name, parts: normalizeParts(message.content ?? []) };
 }
+
+/**
+ * `LanguageModelChatMessageRole.System` 仍在 proposal 里，stable typings 没有这个枚举项，
+ * 但 VS Code / Copilot Chat 会以数值 3 传入。运行时探测，缺失时回退到稳定的用户/助手判断。
+ */
+function normalizeRole(role: vscode.LanguageModelChatMessageRole): Message['role'] {
+	const value = role as unknown as number;
+	const assistant = vscode.LanguageModelChatMessageRole.Assistant as unknown as number;
+	const system = (vscode.LanguageModelChatMessageRole as unknown as { System?: number }).System ?? 3;
+	if (value === assistant) { return 'assistant'; }
+	if (value === system) { return 'system'; }
+	return 'user';
+}
+
 function normalizeParts(parts: readonly unknown[]): MessagePart[] {
 	const result: MessagePart[] = [];
 	for (const part of parts) {

@@ -19,6 +19,7 @@ import { NewApiClient } from '../transport/newApiClient';
 import type { ModelSettings, RequestSettings } from '../utils/settings';
 import type { Logger } from '../utils/log';
 import { ModelCatalog } from './catalog';
+import type { CatalogCacheStore } from './catalog';
 import type { ProviderTarget } from './target';
 import { isTargetUsable } from './target';
 
@@ -46,6 +47,8 @@ export interface SessionRegistryDeps {
 	getModelSettings(): ModelSettings;
 	/** 取请求设置（超时、重试） */
 	getRequestSettings(): RequestSettings;
+	/** 为每个连接目标提供持久化模型缓存；未提供时只使用内存缓存 */
+	readonly catalogCache?: (target: ProviderTarget) => CatalogCacheStore | undefined;
 }
 
 /** 按目标缓存会话；槽位即组名，同一槽位只保留一个会话。 */
@@ -166,6 +169,7 @@ export class SessionRegistry {
 			logger: logger.child(`catalog:${target.group ?? 'default'}`),
 			client,
 			getSettings: () => this.deps.getModelSettings(),
+			cache: this.deps.catalogCache?.(target),
 		});
 		const catalogListener = catalog.onDidChange(() => this.emitter.fire());
 
